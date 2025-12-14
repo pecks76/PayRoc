@@ -1,0 +1,48 @@
+services:
+  # Load Balancer
+  loadbalancer:
+    build:
+      context: ./balancer
+      dockerfile: Dockerfile
+    environment:
+      BACKENDS: backend1,backend2,backend3
+      BACKEND_PORT: 8080
+    ports:
+      - "9001:9000"
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+  # Backend Services
+  backend1:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      PORT: 8080
+      NAME: backend-1 # todo: I'm not actually using this at the moment. might be useful tho
+    ports:
+      - "8081:8080"
+
+  backend2:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      PORT: 8080
+      NAME: backend-2
+    ports:
+      - "8082:8080"
+
+  backend3:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      PORT: 8080
+      NAME: backend-3
+    ports:
+      - "8083:8080"
